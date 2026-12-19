@@ -4,7 +4,7 @@ import re
 
 from openai import OpenAI
 
-from backend.config import CHAT_MODEL, COLLECTION, EMBEDDING_MODEL, MAX_DISTANCE, api_key
+from backend.config import CHAT_OPTIONS, COLLECTION, EMBEDDING_MODEL, MAX_DISTANCE, api_key
 from backend.store import database, embed
 
 REFUSAL = "I couldn't find that information in the company PDFs. Please contact HR."
@@ -53,7 +53,7 @@ def answer_question(question):
         return {"answer": REFUSAL, "sources": []}
     client = OpenAI(api_key=api_key("OPENAI_CHAT_API_KEY"))
     response = client.chat.completions.create(
-        model=CHAT_MODEL, temperature=0,
+        **CHAT_OPTIONS,
         response_format={"type": "json_object"},
         messages=[{"role": "system", "content": PROMPT},
                   {"role": "user", "content": json.dumps({"question": question, "passages": passages})}],

@@ -36,7 +36,7 @@ python -m pip install -r requirements.txt
 OPENAI_EMBEDDING_API_KEY=your_embedding_key
 OPENAI_CHAT_API_KEY=your_chat_key
 OPENAI_EMBEDDING_MODEL=text-embedding-3-small
-OPENAI_CHAT_MODEL=gpt-4.1-mini
+OPENAI_CHAT_MODEL=gpt-6-luna
 MAX_DISTANCE=0.65
 ```
 
@@ -87,4 +87,4 @@ python -m unittest discover -s tests -v
 
 Tests use fake OpenAI responses and temporary Chroma storage, with no API charges. Live embedding and chat require your keys.
 
-API references: [OpenAI embeddings](https://developers.openai.com/api/docs/guides/embeddings), [GPT-4.1 mini](https://developers.openai.com/api/docs/models/gpt-4.1-mini), [Chroma configuration](https://docs.trychroma.com/docs/collections/configure).
+API references: [OpenAI embeddings](https://developers.openai.com/api/docs/guides/embeddings), [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna), [Chroma configuration](https://docs.trychroma.com/docs/collections/configure).
